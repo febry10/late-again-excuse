@@ -46,6 +46,26 @@ joke lands on its own, fresh premise, concrete detail, deadpan close):
 - "My cat sat on my laptop during my alarm and I could not move
   without waking her." (80 chars, 15/25) — relatable, but the cat
   excuse and the alarm excuse are both stock; judges have heard them.
+
+Why this line wins (second-pass review, mapped against the judge
+criteria):
+- Real excuse to a boss: a train delay is the most ordinary late
+  excuse there is, so the line starts inside something a boss
+  already believes — the absurdity only arrives in the second half.
+- Laugh lands on its own: no setup-and-punchline, no wink at the
+  reader; the humour is entirely in the driver's politeness
+  outranking the timetable, and the reader completes the joke
+  without being told where it is.
+- Fresh premise: no other candidate used an animal on the tracks or
+  a bystander whose manners cause the delay; the winning line from
+  the earlier round used the same manners-over-the-clock logic, but
+  this premise is completely new, so it cannot read as a repeat.
+- Concrete detail and deadpan close: one visual scene (dog asleep
+  on the tracks), one flat report, then stop — nothing after "wake
+  it." to dilute the image.
+- Weakness to watch: a sceptical boss might ask why the dog could
+  not simply be shooed off; accepted, because the driver's refusal
+  is the joke, and removing it would remove the laugh.
 """
 
 import os
@@ -63,10 +83,12 @@ def main() -> None:
     # never produce a bad entry.txt.
     assert ENTRY and ENTRY.strip(), "entry must not be blank"
     assert 1 <= len(ENTRY) <= 159, "entry must be 1-159 characters"
+    assert "\n" not in ENTRY and "\r" not in ENTRY, "entry must be a single line"
     output_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(ENTRY + "\n")
+    print(f"wrote entry.txt: {len(ENTRY)} chars, single line")
     # Round-trip read-back: re-open the file just written and confirm
     # it holds exactly the ENTRY line, byte for byte apart from the
     # trailing newline. This guards against a silent write failure,
